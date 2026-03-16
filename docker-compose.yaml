@@ -1,0 +1,44 @@
+services:
+  frontend:
+    build: ./example-frontend
+    container_name: example-frontend-container
+    image: example-frontend-image
+    ports:
+      - 5001:5001
+    depends_on:
+      - backend
+
+  backend:
+    build: ./example-backend
+    container_name: example-backend-container
+    image: example-backend-image
+    ports:
+      - 8080:8080
+    env_file:
+      - .env
+    depends_on:
+      - redis
+      - postgres
+    restart: unless-stopped
+
+  redis:
+    image: redis
+    container_name: example-redis-container
+    ports:
+      - "6380:6379"
+    restart: unless-stopped
+
+  postgres:
+    image: postgres
+    container_name: example-postgres-container
+    env_file:
+      - .env
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+  
+
+volumes:
+  postgres_data:
