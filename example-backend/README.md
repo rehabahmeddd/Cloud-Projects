@@ -35,3 +35,30 @@ Server accepts the following environment variables:
   - `POSTGRES_USER` database user. Default: postgres
   - `POSTGRES_PASSWORD` database password. Default: postgres
   - `POSTGRES_DATABASE` database name. Default: postgres
+
+# Build Docker Image
+
+From the `example-backend` directory, run:
+
+ `docker build -t example-backend .`
+
+# Build Docker Image
+
+```bash
+docker run -p 8080:8080 \
+-e REQUEST_ORIGIN=http://localhost:5001 \
+-e POSTGRES_HOST=postgres \
+-e POSTGRES_USER=postgres \
+-e POSTGRES_PASSWORD=postgres \
+-e POSTGRES_DATABASE=exampledb \
+example-backend
+
+
+Optional environment variables :
+
+REDIS_HOST          # Redis hostname (default: not connected)
+POSTGRES_HOST       # Postgres hostname
+POSTGRES_USER       # Postgres username (default: postgres)
+POSTGRES_PASSWORD   # Postgres password (default: postgres)
+POSTGRES_DATABASE   # Postgres database name (default: postgres)
+

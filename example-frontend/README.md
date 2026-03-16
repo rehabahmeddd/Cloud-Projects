@@ -38,3 +38,34 @@ Test that the project is running by going to <http://localhost:5001>
 
 By default, the expected path to backend is /api. This is where the application will send requests. 
 To manually configure API path, build with `REACT_APP_BACKEND_URL` environment value set, for example `REACT_APP_BACKEND_URL=http://example.com npm run build`
+
+# Running the Frontend with Docker
+
+## Build the Docker Image
+
+Navigate to the `example-frontend` directory and build the Docker image:
+
+```
+docker build \
+--build-arg REACT_APP_BACKEND_URL=http://localhost:8080 \
+-t example-frontend .
+```
+
+* `REACT_APP_BACKEND_URL` specifies the backend API URL.
+* Replace `http://localhost:8080` with your backend address if different.
+
+## Run the Docker Container
+
+Run the container and expose port **5001**:
+
+`docker run -p 5001:5001 example-frontend`
+
+This maps:`Host port 5001 → Container port 5001`
+
+## Access the Application
+
+Open your browser and go to:`http://localhost:5001`
+
+The frontend will now be running inside a Docker container and will send API requests to the configured backend URL.
+
+
