@@ -75,6 +75,7 @@ Database persistence is implemented with a manual bind mount in `docker-compose.
 ## 📝 Documented Assumptions
 - **Port Conflict**
   - The frontend internal port was changed to `5001` to avoid conflicts in the local environment.
+  - The redis host port was also changed to `6890` instead as redis job is working on `6879`.
 - **Service Readiness**
   - `restart: unless-stopped` is applied to the backend so it retries while Redis and Postgres are still initializing.
 

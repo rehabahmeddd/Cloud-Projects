@@ -34,7 +34,7 @@ services:
     env_file:
       - .env
     volumes:
-      - postgres_data:/var/lib/postgresql
+      - ./database:/var/lib/postgresql
     ports:
       - "5432:5432"
     restart: unless-stopped
@@ -50,7 +50,6 @@ services:
       - frontend
       - backend
     restart: unless-stopped
-volumes:
-  postgres_data:
+
 
 
