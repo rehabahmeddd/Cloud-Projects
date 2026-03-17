@@ -4,7 +4,7 @@
 This project involves containerizing a full-stack application to create a consistent development and deployment experience. The setup includes a frontend, a backend, a Redis cache, a Postgres database, and an Nginx reverse proxy.
 
 ## 📺 Project Demo (YouTube)
-[INSERT_YOUR_YOUTUBE_VIDEO_LINK_HERE]
+[Project Demo](https://youtu.be/w88Kti7VkV4)
 
 
 ---
